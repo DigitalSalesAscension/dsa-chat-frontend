@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Sales Ascension - Ray-I Coach</title>
+    <style>
+        :root {
+            --dsa-primary: #1a365d;
+            --dsa-secondary: #2d3748;
+            --dsa-accent: #3182ce;
+            --dsa-gold: #d69e2e;
+            --dsa-light: #edf2f7;
+            --dsa-white: #ffffff;
+            --dsa-text: #2d3748;
+            --dsa-text-light: #718096;
+            --dsa-success: #38a169;
+            --dsa-gradient: linear-gradient(135deg, #1a365d 0%, #3182ce 50%, #2b6cb0 100%);
+            --shadow-premium: 0 25px 50px -12px rgba(26, 54, 93, 0.25);
+            --shadow-card: 0 10px 25px -5px rgba(26, 54, 93, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Roboto, sans-serif;
+            background: var(--dsa-gradient);
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            z-index: 1;
+        }
+        
+        .chat-container {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--dsa-white);
+            box-shadow: var(--shadow-premium);
+            position: relative;
+            z-index: 10;
+            border-radius: 0;
+        }
+        
+        .chat-header {
+            background: var(--dsa-gradient);
+            color: var(--dsa-white);
+            padding: 24px 32px;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 3px solid var(--dsa-gold);
+        }
+        
+        .chat-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><radialGradient id="dots"><stop offset="0%" stop-color="rgba(255,255,255,0.1)"/><stop offset="100%" stop-color="transparent"/></radialGradient></defs><circle cx="50" cy="50" r="2" fill="url(%23dots)"/></svg>');
+            opacity: 0.1;
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .brand-title {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 8px;
+        }
+        
+        .dsa-logo {
+            width: 48px;
+            height: 48px;
+            background: var(--dsa-gold);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 20px;
+            color: var(--dsa-white);
+            box-shadow: 0 4px 12px rgba(214, 158, 46, 0.4);
+        }
+        
+        .brand-info h1 {
+            font-size: 1.75em;
+            font-weight: 800;
+            margin-bottom: 4px;
+            background: linear-gradient(45deg, #ffffff, #f7fafc);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .brand-tagline {
+            font-size: 0.95em;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+        
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 12px;
+            font-size: 0.9em;
+        }
+        
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--dsa-gold);
+            margin-right: 8px;
+            animation: pulse 2s infinite;
+            box-shadow: 0 0 12px var(--dsa-gold);
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.1); }
+        }
+        
+        .language-indicator {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            color: var(--dsa-white);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: 600;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 32px;
+            background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+            position: relative;
+        }
+        
+        .chat-messages::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 20px;
+            background: linear-gradient(180deg, rgba(255,255,255,0.8) 0%, transparent 100%);
+            z-index: 1;
+        }
+        
+        .message {
+            margin: 24px 0;
+            animation: messageSlideIn 0.4s ease-out;
+            position: relative;
+        }
+        
+        @keyframes messageSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        
+        .message.user {
+            text-align: right;
+        }
+        
+        .message.assistant {
+            text-align: left;
+        }
+        
+        .message-bubble {
+            display: inline-block;
+            padding: 16px 24px;
+            border-radius: 24px;
+            max-width: 75%;
+            word-wrap: break-word;
+            line-height: 1.5;
+            font-weight: 500;
+            position: relative;
+        }
+        
+        .message.user .message-bubble {
+            background: var(--dsa-gradient);
+            color: var(--dsa-white);
+            border-bottom-right-radius: 8px;
+            box-shadow: var(--shadow-card);
+        }
+        
+        .message.user .message-bubble::before {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            right: -2px;
+            width: 12px;
+            height: 12px;
+            background: var(--dsa-gold);
+            border-radius: 50%;
+            opacity: 0.8;
+        }
+        
+        .message.assistant .message-bubble {
+            background: var(--dsa-white);
+            color: var(--dsa-text);
+            border: 2px solid var(--dsa-light);
+            border-bottom-left-radius: 8px;
+            box-shadow: var(--shadow-card);
+            position: relative;
+        }
+        
+        .message.assistant .message-bubble::before {
+            content: '⚡';
+            position: absolute;
+            top: -8px;
+            left: 16px;
+            background: var(--dsa-gold);
+            color: var(--dsa-white);
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            box-shadow: 0 4px 8px rgba(214, 158, 46, 0.3);
+        }
+        
+        .message-time {
+            font-size: 0.75em;
+            opacity: 0.6;
+            margin-top: 6px;
+            font-weight: 400;
+        }
+        
+        .typing-indicator {
+            display: none;
+            text-align: left;
+            margin: 24px 0;
+        }
+        
+        .typing-bubble {
+            display: inline-block;
+            padding: 16px 24px;
+            background: var(--dsa-white);
+            border: 2px solid var(--dsa-light);
+            border-radius: 24px;
+            border-bottom-left-radius: 8px;
+            box-shadow: var(--shadow-card);
+        }
+        
+        .typing-dots {
+            display: inline-block;
+        }
+        
+        .typing-dots span {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--dsa-accent);
+            margin: 0 2px;
+            animation: typing 1.4s infinite;
+        }
+        
+        .typing-dots span:nth-child(1) { animation-delay: 0s; }
+        .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+        
+        @keyframes typing {
+            0%, 60%, 100% { 
+                transform: translateY(0);
+                opacity: 0.4;
+            }
+            30% { 
+                transform: translateY(-12px);
+                opacity: 1;
+            }
+        }
+        
+        .typing-text {
+            margin-left: 12px;
+            font-size: 0.9em;
+            color: var(--dsa-text-light);
+            font-weight: 500;
+        }
+        
+        .chat-input-container {
+            background: var(--dsa-white);
+            border-top: 3px solid var(--dsa-light);
+            padding: 24px 32px;
+            position: relative;
+        }
+        
+        .input-wrapper {
+            display: flex;
+            gap: 16px;
+            align-items: flex-end;
+            background: var(--dsa-light);
+            border-radius: 28px;
+            padding: 12px;
+            box-shadow: inset 0 2px 8px rgba(26, 54, 93, 0.08);
+        }
+        
+        .chat-input {
+            flex: 1;
+            padding: 16px 20px;
+            border: none;
+            background: var(--dsa-white);
+            border-radius: 20px;
+            font-size: 16px;
+            resize: none;
+            max-height: 120px;
+            min-height: 52px;
+            font-family: inherit;
+            color: var(--dsa-text);
+            box-shadow: var(--shadow-card);
+            transition: all 0.3s ease;
+        }
+        
+        .chat-input:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.3), var(--shadow-card);
+        }
+        
+        .chat-input::placeholder {
+            color: var(--dsa-text-light);
+            font-weight: 400;
+        }
+        
+        .send-button {
+            background: var(--dsa-gradient);
+            color: var(--dsa-white);
+            border: none;
+            padding: 16px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 52px;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-card);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .send-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .send-button:hover:not(:disabled) {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(26, 54, 93, 0.3);
+        }
+        
+        .send-button:hover:not(:disabled)::before {
+            left: 100%;
+        }
+        
+        .send-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: scale(1);
+        }
+        
+        .welcome-message {
+            text-align: center;
+            padding: 48px 32px;
+            color: var(--dsa-text-light);
+            background: var(--dsa-white);
+            border-radius: 20px;
+            box-shadow: var(--shadow-card);
+            border: 2px solid var(--dsa-light);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .welcome-message::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--dsa-gradient);
+        }
+        
+        .welcome-message h3 {
+            margin-bottom: 16px;
+            color: var(--dsa-text);
+            font-size: 1.5em;
+            font-weight: 700;
+        }
+        
+        .welcome-message .dsa-logo-large {
+            width: 80px;
+            height: 80px;
+            background: var(--dsa-gradient);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 32px;
+            color: var(--dsa-white);
+            margin: 0 auto 24px;
+            box-shadow: var(--shadow-premium);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-top: 24px;
+        }
+        
+        .feature-item {
+            background: var(--dsa-light);
+            padding: 16px;
+            border-radius: 12px;
+            text-align: center;
+        }
+        
+        .feature-item .icon {
+            font-size: 24px;
+            margin-bottom: 8px;
+            display: block;
+        }
+        
+        .error-message {
+            background: linear-gradient(135deg, #fed7d7, #feb2b2);
+            color: #c53030;
+            padding: 16px 24px;
+            border-radius: 16px;
+            margin: 20px 0;
+            border-left: 4px solid #e53e3e;
+            box-shadow: var(--shadow-card);
+        }
+        
+        .success-message {
+            background: linear-gradient(135deg, #c6f6d5, #9ae6b4);
+            color: var(--dsa-success);
+            padding: 16px 24px;
+            border-radius: 16px;
+            margin: 20px 0;
+            border-left: 4px solid var(--dsa-success);
+            box-shadow: var(--shadow-card);
+        }
+        
+        /* Premium animations */
+        @keyframes shimmer {
+            0% { background-position: -1000px 0; }
+            100% { background-position: 1000px 0; }
+        }
+        
+        .premium-shimmer {
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            background-size: 1000px 100%;
+            animation: shimmer 3s infinite;
+        }
+        
+        /* Mobile optimizations */
+        @media (max-width: 768px) {
+            .chat-container {
+                height: 100vh;
+                border-radius: 0;
+            }
+            
+            .chat-header {
+                padding: 20px;
+            }
+            
+            .brand-info h1 {
+                font-size: 1.5em;
+            }
+            
+            .chat-messages {
+                padding: 20px;
+            }
+            
+            .message-bubble {
+                max-width: 90%;
+                padding: 14px 18px;
+            }
+            
+            .chat-input-container {
+                padding: 16px 20px;
+            }
+            
+            .welcome-message {
+                padding: 32px 20px;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+        }
+        
+        /* Dark mode support */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --dsa-light: #2d3748;
+                --dsa-white: #1a202c;
+                --dsa-text: #e2e8f0;
+                --dsa-text-light: #a0aec0;
+            }
+            
+            .chat-messages {
+                background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
+            }
+        }
+        
+        /* Premium scroll bars */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--dsa-light);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--dsa-gradient);
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--dsa-primary);
+        }
+    </style>
+</head>
+<body>
+    <div class="chat-container">
+        <div class="chat-header">
+            <div class="language-indicator" id="languageIndicator">🇬🇧 EN</div>
+            <div class="header-content">
+                <div class="brand-title">
+                    <div class="dsa-logo">DSA</div>
+                    <div class="brand-info">
+                        <h1>Digital Sales Ascension</h1>
+                        <div class="brand-tagline">Ray-I Premium Sales Coach</div>
+                    </div>
+                </div>
+                <div class="status-indicator">
+                    <div class="status-dot"></div>
+                    <span>Ready to transform your high-ticket sales</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="chat-messages" id="chatMessages">
+            <div class="welcome-message">
+                <div class="dsa-logo-large">DSA</div>
+                <h3>Welcome to Digital Sales Ascension</h3>
+                <p><strong>I'm Ray-I, your premium AI sales coach.</strong></p>
+                <p>Ready to master high-ticket closing, overcome course obstacles, and achieve breakthrough results? Ask me anything about DSA training, sales psychology, or where you're getting stuck.</p>
+                
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <span class="icon">🎯</span>
+                        <strong>Sales Psychology</strong>
+                        <p>Master customer psychology</p>
+                    </div>
+                    <div class="feature-item">
+                        <span class="icon">💰</span>
+                        <strong>High-Ticket Closing</strong>
+                        <p>Close premium deals</p>
+                    </div>
+                    <div class="feature-item">
+                        <span class="icon">📈</span>
+                        <strong>Course Support</strong>
+                        <p>Overcome any obstacles</p>
+                    </div>
+                    <div class="feature-item">
+                        <span class="icon">⚡</span>
+                        <strong>Instant Coaching</strong>
+                        <p>Get answers immediately</p>
+                    </div>
+                </div>
+                
+                <p style="margin-top: 24px; font-size: 0.9em; opacity: 0.8;">
+                    🇳🇱 <strong>Je kunt ook in het Nederlands vragen stellen!</strong><br>
+                    Ik spreek vloeiend Nederlands voor alle DSA studenten.
+                </p>
+            </div>
+        </div>
+        
+        <div class="typing-indicator" id="typingIndicator">
+            <div class="typing-bubble">
+                <div class="typing-dots">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <span class="typing-text">Ray-I is analyzing your question...</span>
+            </div>
+        </div>
+        
+        <div class="chat-input-container">
+            <div class="input-wrapper">
+                <textarea 
+                    id="chatInput" 
+                    class="chat-input" 
+                    placeholder="Ask me anything about DSA, high-ticket sales, closing techniques, or course challenges..."
+                    rows="1"
+                ></textarea>
+                <button id="sendButton" class="send-button">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        class DSAPremiumChat {
+            constructor() {
+                // UPDATED: Use backend instead of direct n8n webhook
+                this.backendUrl = 'https://dsa-chat-backend.vercel.app/chat';
+                this.messages = [];
+                this.isLoading = false;
+                
+                this.initializeElements();
+                this.bindEvents();
+                this.loadChatHistory();
+                this.addPremiumEffects();
+                
+                // Auto-focus with delay for mobile
+                setTimeout(() => {
+                    if (window.innerWidth > 768) {
+                        this.chatInput.focus();
+                    }
+                }, 800);
+            }
+            
+            initializeElements() {
+                this.chatMessages = document.getElementById('chatMessages');
+                this.chatInput = document.getElementById('chatInput');
+                this.sendButton = document.getElementById('sendButton');
+                this.typingIndicator = document.getElementById('typingIndicator');
+                this.languageIndicator = document.getElementById('languageIndicator');
+            }
+            
+            bindEvents() {
+                this.sendButton.addEventListener('click', () => this.sendMessage());
+                
+                this.chatInput.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' && !e.shiftKey) {
+                        e.preventDefault();
+                        this.sendMessage();
+                    }
+                });
+                
+                // Premium auto-resize with smooth animation
+                this.chatInput.addEventListener('input', () => {
+                    this.chatInput.style.height = 'auto';
+                    const newHeight = Math.min(this.chatInput.scrollHeight, 120);
+                    this.chatInput.style.height = newHeight + 'px';
+                    
+                    // Detect language with enhanced detection
+                    this.detectLanguage(this.chatInput.value);
+                });
+                
+                // Premium focus effects
+                this.chatInput.addEventListener('focus', () => {
+                    this.chatInput.parentElement.style.transform = 'scale(1.02)';
+                });
+                
+                this.chatInput.addEventListener('blur', () => {
+                    this.chatInput.parentElement.style.transform = 'scale(1)';
+                });
+            }
+            
+            addPremiumEffects() {
+                // Add shimmer effect to logo
+                const logo = document.querySelector('.dsa-logo');
+                if (logo) {
+                    logo.classList.add('premium-shimmer');
+                }
+                
+                // Premium loading animation
+                const sendButton = this.sendButton;
+                sendButton.addEventListener('mouseenter', () => {
+                    if (!this.isLoading) {
+                        sendButton.style.background = 'linear-gradient(135deg, #2b6cb0 0%, #3182ce 50%, #4299e1 100%)';
+                    }
+                });
+                
+                sendButton.addEventListener('mouseleave', () => {
+                    if (!this.isLoading) {
+                        sendButton.style.background = 'var(--dsa-gradient)';
+                    }
+                });
+            }
+            
+            detectLanguage(text) {
+                const dutchWords = ['de', 'het', 'en', 'van', 'op', 'voor', 'met', 'een', 'is', 'zijn', 'dat', 'niet', 'ik', 'je', 'hij', 'zij', 'wij', 'hebben', 'kan', 'moet', 'wordt', 'heel', 'veel', 'tijd', 'geld', 'wel', 'ook', 'maar', 'dan', 'nog', 'dsa', 'cursus', 'sales', 'verkoop'];
+                const words = text.toLowerCase().split(/\\s+/).filter(word => word.length > 2);
+                const dutchCount = words.filter(word => dutchWords.includes(word)).length;
+                const ratio = words.length > 0 ? dutchCount / words.length : 0;
+                
+                if (words.length > 3 && ratio > 0.25) {
+                    this.languageIndicator.textContent = '🇳🇱 NL';
+                    this.languageIndicator.style.background = 'rgba(214, 158, 46, 0.3)';
+                } else if (words.length > 1) {
+                    this.languageIndicator.textContent = '🇬🇧 EN';
+                    this.languageIndicator.style.background = 'rgba(255,255,255,0.2)';
+                }
+                
+                return words.length > 3 && ratio > 0.25 ? 'nl' : 'en';
+            }
+            
+            async sendMessage() {
+                const message = this.chatInput.value.trim();
+                if (!message || this.isLoading) return;
+                
+                // Add user message with premium animation
+                this.addMessage('user', message);
+                const detectedLanguage = this.detectLanguage(message);
+                this.chatInput.value = '';
+                this.chatInput.style.height = 'auto';
+                
+                // Premium typing indicator
+                this.showTypingIndicator();
+                this.setLoading(true);
+                
+                try {
+                    // UPDATED: Use backend API instead of direct n8n webhook
+                    const response = await fetch(this.backendUrl, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'User-Agent': 'DSA-Premium-Chat/2.0'
+                        },
+                        body: JSON.stringify({
+                            message: message,
+                            sessionId: this.getSessionId(),
+                            language: detectedLanguage
+                        })
+                    });
+                    
+                    if (!response.ok) {
+                        throw new Error(`Backend error: ${response.status} ${response.statusText}`);
+                    }
+                    
+                    const data = await response.json();
+                    
+                    // Hide typing indicator with delay for premium feel
+                    setTimeout(() => {
+                        this.hideTypingIndicator();
+                        
+                        // Add assistant response with source indicator
+                        let assistantMessage = data.response || 
+                            "I'm here to help with your DSA journey! Could you rephrase your question?";
+                        
+                        // Show which AI responded (for transparency)
+                        if (data.source) {
+                            assistantMessage += `\\n\\n*Powered by ${data.source === 'claude' ? 'Claude AI' : 'DSA Assistant'}*`;
+                        }
+                        
+                        this.addMessage('assistant', assistantMessage);
+                    }, 800);
+                    
+                } catch (error) {
+                    console.error('DSA Chat Error:', error);
+                    this.hideTypingIndicator();
+                    
+                    let errorMsg = `⚠️ I'm having trouble connecting to the DSA coaching system right now.`;
+                    
+                    if (error.message.includes('Backend error')) {
+                        errorMsg += `\\n\\nThis appears to be a backend connectivity issue. Please try again in a moment.`;
+                    } else {
+                        errorMsg += `\\n\\nPlease check your internet connection and try again. If this persists, contact DSA support.`;
+                    }
+                    
+                    errorMsg += `\\n\\n*Error details: ${error.message}*`;
+                    
+                    this.addMessage('assistant', errorMsg, true);
+                }
+                
+                this.setLoading(false);
+                
+                // Premium focus return
+                setTimeout(() => {
+                    if (window.innerWidth > 768) {
+                        this.chatInput.focus();
+                    }
+                }, 300);
+            }
+            
+            addMessage(type, content, isError = false) {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = `message ${type}`;
+                
+                const timestamp = new Date().toLocaleTimeString([], { 
+                    hour: '2-digit', 
+                    minute: '2-digit',
+                    hour12: false
+                });
+                
+                const messageClass = isError ? 'error-message' : '';
+                const formattedContent = this.formatMessage(content);
+                
+                messageDiv.innerHTML = `
+                    <div class="message-bubble ${messageClass}">${formattedContent}</div>
+                    <div class="message-time">${timestamp}</div>
+                `;
+                
+                // Remove welcome message when first real message is added
+                const welcomeMessage = this.chatMessages.querySelector('.welcome-message');
+                if (welcomeMessage && this.messages.length === 0) {
+                    welcomeMessage.style.opacity = '0';
+                    welcomeMessage.style.transform = 'scale(0.95)';
+                    setTimeout(() => welcomeMessage.remove(), 300);
+                }
+                
+                this.chatMessages.appendChild(messageDiv);
+                this.messages.push({ 
+                    type, 
+                    content, 
+                    timestamp: Date.now(),
+                    isError: isError
+                });
+                
+                // Premium scroll with easing
+                this.smoothScrollToBottom();
+                this.saveChatHistory();
+            }
+            
+            formatMessage(content) {
+                return content
+                    .replace(/\\*\\*(.*?)\\*\\*/g, '<strong style="color: var(--dsa-accent);">$1</strong>')
+                    .replace(/\\*(.*?)\\*/g, '<em style="color: var(--dsa-text-light);">$1</em>')
+                    .replace(/\\n/g, '<br>')
+                    .replace(/`(.*?)`/g, '<code style="background: var(--dsa-light); color: var(--dsa-accent); padding: 2px 6px; border-radius: 4px; font-weight: 600;">$1</code>')
+                    .replace(/(https?:\\/\\/[^\\s]+)/g, '<a href="$1" target="_blank" style="color: var(--dsa-accent); text-decoration: underline;">$1</a>');
+            }
+            
+            showTypingIndicator() {
+                this.typingIndicator.style.display = 'block';
+                this.typingIndicator.style.opacity = '0';
+                setTimeout(() => {
+                    this.typingIndicator.style.opacity = '1';
+                    this.smoothScrollToBottom();
+                }, 100);
+            }
+            
+            hideTypingIndicator() {
+                this.typingIndicator.style.opacity = '0';
+                setTimeout(() => {
+                    this.typingIndicator.style.display = 'none';
+                }, 300);
+            }
+            
+            setLoading(isLoading) {
+                this.isLoading = isLoading;
+                this.sendButton.disabled = isLoading;
+                this.chatInput.disabled = isLoading;
+                
+                if (isLoading) {
+                    this.sendButton.innerHTML = `
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                            <circle cx="12" cy="12" r="3" opacity="0.3">
+                                <animate attributeName="r" values="3;6;3" dur="1s" repeatCount="indefinite"/>
+                                <animate attributeName="opacity" values="0.3;0.8;0.3" dur="1s" repeatCount="indefinite"/>
+                            </circle>
+                        </svg>
+                    `;
+                } else {
+                    this.sendButton.innerHTML = `
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+                        </svg>
+                    `;
+                }
+            }
+            
+            smoothScrollToBottom() {
+                const scrollOptions = {
+                    top: this.chatMessages.scrollHeight,
+                    behavior: 'smooth'
+                };
+                setTimeout(() => {
+                    this.chatMessages.scrollTo(scrollOptions);
+                }, 100);
+            }
+            
+            getSessionId() {
+                let sessionId = localStorage.getItem('dsaPremiumChatSession');
+                if (!sessionId) {
+                    sessionId = 'dsa_premium_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+                    localStorage.setItem('dsaPremiumChatSession', sessionId);
+                }
+                return sessionId;
+            }
+            
+            saveChatHistory() {
+                const chatData = {
+                    messages: this.messages.slice(-30), // Keep last 30 messages
+                    lastUpdated: Date.now(),
+                    version: '2.0'
+                };
+                localStorage.setItem('dsaPremiumChatHistory', JSON.stringify(chatData));
+            }
+            
+            loadChatHistory() {
+                try {
+                    const chatData = JSON.parse(localStorage.getItem('dsaPremiumChatHistory') || '{}');
+                    if (chatData.messages && Array.isArray(chatData.messages)) {
+                        // Only load recent messages (last 24 hours)
+                        const oneDayAgo = Date.now() - (24 * 60 * 60 * 1000);
+                        const recentMessages = chatData.messages.filter(msg => msg.timestamp > oneDayAgo);
+                        
+                        if (recentMessages.length > 0) {
+                            // Remove welcome message
+                            const welcomeMessage = this.chatMessages.querySelector('.welcome-message');
+                            if (welcomeMessage) {
+                                welcomeMessage.style.display = 'none';
+                            }
+                            
+                            // Restore messages with premium animation
+                            recentMessages.forEach((msg, index) => {
+                                setTimeout(() => {
+                                    this.addMessageToDOM(msg.type, msg.content, msg.timestamp, msg.isError);
+                                }, index * 100);
+                            });
+                            
+                            this.messages = recentMessages;
+                            setTimeout(() => this.smoothScrollToBottom(), recentMessages.length * 100 + 300);
+                        }
+                    }
+                } catch (error) {
+                    console.error('Error loading DSA chat history:', error);
+                }
+            }
+            
+            addMessageToDOM(type, content, timestamp, isError = false) {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = `message ${type}`;
+                
+                const time = new Date(timestamp).toLocaleTimeString([], { 
+                    hour: '2-digit', 
+                    minute: '2-digit',
+                    hour12: false 
+                });
+                
+                const messageClass = isError ? 'error-message' : '';
+                
+                messageDiv.innerHTML = `
+                    <div class="message-bubble ${messageClass}">${this.formatMessage(content)}</div>
+                    <div class="message-time">${time}</div>
+                `;
+                
+                this.chatMessages.appendChild(messageDiv);
+            }
+        }
+        
+        // Initialize premium chat when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            new DSAPremiumChat();
+        });
+        
+        // Check if backend is configured
+        window.addEventListener('load', () => {
+            const chat = document.querySelector('.chat-container');
+            if (chat) {
+                // Add development notice if using placeholder backend URL
+                const currentBackendUrl = 'https://dsa-chat-backend.vercel.app/chat';
+                if (currentBackendUrl.includes('your-backend')) {
+                    console.warn('⚠️  DSA Chat: Update backendUrl in JavaScript to your deployed backend URL');
+                }
+            }
+        });
+        
+        // Premium service worker for offline support
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js').then(registration => {
+                    console.log('DSA Premium Chat SW registered');
+                }).catch(err => {
+                    console.log('SW registration failed');
+                });
+            });
+        }
+    </script>
+</body>
+</html>
